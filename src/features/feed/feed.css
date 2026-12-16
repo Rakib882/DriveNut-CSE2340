@@ -1,0 +1,48 @@
+.feed-page { max-width: 820px; }
+.feed-composer { margin: 28px 0 22px; padding: 20px; }
+.composer-heading { display:flex; align-items:center; gap:11px; margin-bottom:15px; color:#eaf1f8; }
+.composer-avatar,.post-avatar,.comment-avatar { display:grid; place-items:center; flex-shrink:0; border-radius:50%; background:#24483f; color:#75e8bd; font-weight:800; }
+.composer-avatar,.post-avatar { width:40px; height:40px; }
+.feed-composer textarea,.edit-post textarea { width:100%; resize:vertical; min-height:100px; padding:13px; color:#e5e7eb; background:#0b1627; border:1px solid #34465e; border-radius:11px; outline:none; line-height:1.6; }
+.feed-composer textarea:focus,.edit-post textarea:focus { border-color:#62e6b4; }
+.composer-actions { display:flex; align-items:center; gap:14px; margin-top:13px; }
+.image-pick { display:inline-flex; align-items:center; gap:7px; color:#8deac5; cursor:pointer; font-size:13px; }
+.image-pick input { display:none; }
+.char-count { margin-left:auto; color:#8191a8; font-size:11px; }
+.feed-primary,.feed-secondary { display:inline-flex; align-items:center; justify-content:center; gap:8px; border:0; border-radius:9px; padding:10px 14px; cursor:pointer; font-weight:700; font-size:13px; }
+.feed-primary { background:#62e6b4; color:#07111e; }
+.feed-primary:disabled { opacity:.6; cursor:wait; }
+.feed-secondary { background:#24344a; color:#d1dbea; }
+.selected-image { display:flex; justify-content:space-between; align-items:center; color:#b7c6d8; background:#0b1627; border-radius:8px; padding:8px 11px; margin-top:10px; font-size:12px; }
+.selected-image button,.post-tools button,.comment-form button { border:0; background:transparent; color:#9aabc0; cursor:pointer; }
+.feed-list { display:grid; gap:16px; }
+.feed-post { padding:20px; }
+.feed-post-head { display:flex; align-items:center; gap:11px; }
+.post-author { display:grid; gap:4px; color:#e7eef7; }
+.post-author small { color:#8495ac; font-size:11px; }
+.post-tools { display:flex; gap:7px; margin-left:auto; }
+.post-tools button { padding:7px; border-radius:7px; }
+.post-tools button:hover { background:#24344a; color:#62e6b4; }
+.post-text { color:#d4deea; line-height:1.7; white-space:pre-wrap; overflow-wrap:anywhere; margin:18px 0; }
+.post-image { display:block; max-width:100%; max-height:520px; object-fit:contain; border-radius:12px; margin:14px auto; background:#0b1627; }
+.post-interactions { display:flex; align-items:center; gap:20px; border-top:1px solid #293b53; border-bottom:1px solid #293b53; padding:11px 0; margin-top:15px; }
+.interaction,.interaction-count { display:inline-flex; align-items:center; gap:7px; border:0; background:transparent; color:#9eafc4; font-size:13px; }
+.interaction { cursor:pointer; }
+.interaction.liked { color:#62e6b4; }
+.comments-area { display:grid; gap:11px; padding-top:13px; }
+.comment-item { display:flex; gap:9px; align-items:flex-start; }
+.comment-avatar { width:29px; height:29px; font-size:11px; }
+.comment-item p { display:grid; gap:3px; margin:0; padding:8px 11px; background:#0d192b; border-radius:10px; color:#d7e1ed; font-size:12px; }
+.comment-item p strong { color:#a7b7cb; font-size:11px; }
+.comment-item p span { white-space:pre-wrap; overflow-wrap:anywhere; }
+.comment-form { display:flex; gap:8px; }
+.comment-form input { flex:1; min-width:0; padding:10px 12px; color:#e5e7eb; background:#0b1627; border:1px solid #34465e; border-radius:9px; outline:none; }
+.comment-form input:focus { border-color:#62e6b4; }
+.comment-form button { padding:0 10px; border-radius:8px; background:#1b3540; color:#62e6b4; }
+.edit-post { display:grid; gap:12px; margin-top:16px; }
+.edit-actions { display:flex; justify-content:flex-end; gap:8px; }
+.feed-state { margin-top:18px; }
+.feed-state h2 { color:#e7eef7; }
+.feed-error { color:#fca5a5; font-size:13px; margin:10px 0 0; }
+.feed-success { color:#86efac; font-size:13px; margin:10px 0 0; }
+@media(max-width:560px) { .feed-composer,.feed-post { padding:15px; } .composer-actions { flex-wrap:wrap; } .char-count { margin-left:auto; } .feed-primary { margin-left:auto; } }
