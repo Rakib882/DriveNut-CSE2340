@@ -25,3 +25,8 @@
 .form-error { color:#fca5a5; font-size:13px; }
 .form-success { color:#86efac; font-size:13px; }
 @media (max-width:900px) { .discussion-layout { grid-template-columns:1fr; } }
+
+.discussion-replies { display:grid; gap:10px; margin-top:14px; }
+.discussion-reply { padding:10px 12px; border-left:2px solid #62e6b4; background:#0d192b; border-radius:0 8px 8px 0; }
+.discussion-reply strong { color:#a7b7cb; font-size:12px; }
+.discussion-reply p { margin:5px 0 0; color:#d4deea; font-size:13px; white-space:pre-wrap; overflow-wrap:anywhere; }
