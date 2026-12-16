@@ -1,0 +1,32 @@
+.discussion-layout { display:grid; grid-template-columns:minmax(260px, .85fr) minmax(0, 1.4fr); gap:20px; margin-top:28px; align-items:start; }
+.discussion-form, .discussion-form label { display:grid; gap:9px; }
+.discussion-form { gap:16px; }
+.discussion-form label { color:#c5d0df; font-size:13px; }
+.discussion-form input, .discussion-form textarea, .discussion-form select, .filter-bar select, .reply-form input { width:100%; color:#e5e7eb; background:#0b1627; border:1px solid #34465e; border-radius:9px; padding:11px 12px; outline:none; }
+.discussion-form input:focus, .discussion-form textarea:focus, .discussion-form select:focus { border-color:#62e6b4; }
+.toggle-row { display:flex; gap:8px; }
+.choice, .reply-form button { border:1px solid #34465e; border-radius:9px; background:#17263a; color:#b9c7d8; padding:9px 12px; cursor:pointer; }
+.choice.selected { color:#07111e; background:#62e6b4; border-color:#62e6b4; }
+.primary { background:#62e6b4; color:#07111e; border:0; border-radius:9px; padding:12px 16px; font-weight:700; cursor:pointer; }
+.primary:disabled { opacity:.6; cursor:wait; }
+.content-column { display:grid; gap:14px; }
+.filter-bar { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.filter-bar h2 { margin:0; }
+.filter-bar select { width:auto; min-width:150px; }
+.post { padding:20px; }
+.post h2 { margin:12px 0 8px; }
+.post p { color:#b8c5d7; line-height:1.65; white-space:pre-wrap; }
+.post-meta { display:flex; gap:10px; align-items:center; color:#8fa1b8; font-size:11px; }
+.post-type { color:#62e6b4; font-weight:800; letter-spacing:.12em; }
+.post-author { border-top:1px solid #293b53; padding-top:12px; color:#8fa1b8; font-size:12px; }
+.reply-form { display:flex; gap:8px; margin-top:14px; flex-wrap:wrap; }
+.reply-form input { flex:1; min-width:150px; }
+.reply-form small { flex-basis:100%; color:#9eabc0; }
+.form-error { color:#fca5a5; font-size:13px; }
+.form-success { color:#86efac; font-size:13px; }
+@media (max-width:900px) { .discussion-layout { grid-template-columns:1fr; } }
+
+.discussion-replies { display:grid; gap:10px; margin-top:14px; }
+.discussion-reply { padding:10px 12px; border-left:2px solid #62e6b4; background:#0d192b; border-radius:0 8px 8px 0; }
+.discussion-reply strong { color:#a7b7cb; font-size:12px; }
+.discussion-reply p { margin:5px 0 0; color:#d4deea; font-size:13px; white-space:pre-wrap; overflow-wrap:anywhere; }
