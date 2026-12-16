@@ -3,29 +3,33 @@
 Repository owner: Rakib882
 Repository: https://github.com/Rakib882/DriveNut-CSE2340
 
-## Team branches
-- `main` — stable integrated application; merge reviewed pull requests here.
-- `feature/dashboard-integration` — Ishfaque Choedhury Abid: dashboard, weather API and integration.
-- `feature/driver-feed` — Iftekhar Hasan Chowdhury: Driver Community Feed.
-- `feature/driver-network` — J.M Jayed: Driver Network & Profiles.
-- `feature/discussions` — Rakib Mahmud: Community Discussion & Updates.
+## Proposal-aligned responsibilities
+- Iftekhar Hasan Chowdhury (`iftekharshaim`) — Driver Community Feed: create, edit and delete posts; like and comment; share driving experiences; view posts; share text and images.
+- J.M Jayed — Driver Network & Profiles: registration/login; create and manage profiles; edit profile information; discover drivers; follow/connect; view profiles.
+- Rakib Mahmud (`Rakib882`) — Community Discussion & Updates: ask and answer questions; participate in discussions; share driving information; publish updates; filter by category.
+- Ishfaque Choedhury Abid — Dashboard, API Integration & Application Integration: dashboard; recent activity; Open-Meteo weather; community statistics; preferences; module integration; testing/debugging.
 
-## Rules
-1. Each member clones this repository and checks out only their assigned feature branch.
-2. Pull the latest changes before starting work.
-3. Commit small, meaningful changes with descriptive messages.
-4. Push only to your assigned feature branch.
-5. Open a Pull Request from your feature branch into `main`.
-6. Request a review; resolve conflicts and test before merging.
+## Branches
+- `main` — stable integrated application.
+- `feature/driver-feed` — Driver Community Feed.
+- `feature/driver-network` — Driver Network & Profiles.
+- `feature/community-discussions` — Community Discussion & Updates (current implementation PR).
+- `feature/dashboard-integration` — Dashboard and integration.
+
+## Workflow
+1. Each member clones the repository and works on their assigned feature branch.
+2. Pull the latest `main` before beginning work.
+3. Commit small, meaningful changes.
+4. Push only to the assigned feature branch.
+5. Open a Pull Request targeting `main`.
+6. Review, test and resolve conflicts before merging.
 7. Never commit `.env`, Firebase service-account files, API secrets or personal credentials.
 
-## Local setup
-After the project scaffold is added, install dependencies with `npm install` and start the Vite dev server with `npm run dev`. The team should agree on the required environment variable names in a committed `.env.example` file; keep actual values in an untracked `.env.local`.
+## Technology
+HTML5, CSS3, JavaScript ES6+, React with Vite, Tailwind CSS, ShadCN/UI, React Router, Firebase Authentication, Cloud Firestore, LocalStorage, Fetch API, Git and GitHub.
 
 ## Shared integration contract
-Agree before implementing cross-module features on:
-- React Router paths and navigation labels.
-- Firebase initialization and authenticated-user access.
-- Firestore collection names and document fields.
-- Shared user/profile identifiers.
-- Component export names and shared UI conventions.
+Agree on route names, Firebase initialization/auth context, Firestore collection fields, shared profile identifiers, and component exports before cross-module integration.
+
+## Environment
+Copy `.env.example` to an untracked `.env.local` and provide the Firebase `VITE_FIREBASE_*` values locally. Never commit real credentials.
