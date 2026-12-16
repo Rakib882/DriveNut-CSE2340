@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { addDoc, collection, onSnapshot, orderBy, query, serverTimestamp } from 'firebase/firestore';
 import { auth, db, isFirebaseConfigured } from '../../lib/firebase';
+import './discussions.css';
 
 const categories = ['General', 'Road Safety', 'Vehicle Maintenance', 'Routes & Travel', 'Driving Tips', 'Help & Questions'];
 
