@@ -80,7 +80,7 @@ export default function FeedPage() {
     setBusy(true);
     try {
       let imageUrl = post.imageUrl || '';
-      if (editImage) imageUrl = await uploadImage(editImage, auth.currentUser.uid);
+      if (editImage) imageUrl = await uploadImage(editImage, currentUser.uid);
       await updateDoc(doc(db, 'communityPosts', post.id), {
         text: editText.trim(), imageUrl, updatedAt: serverTimestamp(),
       });
@@ -103,10 +103,10 @@ export default function FeedPage() {
 
   async function toggleLike(post) {
     if (!currentUser) { setError('Please sign in to like a post.'); return; }
-    const liked = (post.likes || []).includes(auth.currentUser.uid);
+    const liked = (post.likes || []).includes(currentUser.uid);
     try {
       await updateDoc(doc(db, 'communityPosts', post.id), {
-        likes: liked ? arrayRemove(auth.currentUser.uid) : arrayUnion(auth.currentUser.uid),
+        likes: liked ? arrayRemove(currentUser.uid) : arrayUnion(currentUser.uid),
       });
     } catch (err) { setError(err.message || 'Could not update your like.'); }
   }
@@ -153,7 +153,7 @@ export default function FeedPage() {
           {post.imageUrl && <img className="post-image" src={post.imageUrl} alt="Image shared in a community post" loading="lazy"/>}
         </>}
         <div className="post-interactions">
-          <button type="button" className={(post.likes || []).includes(auth?.currentUser?.uid) ? 'interaction liked' : 'interaction'} onClick={() => toggleLike(post)}><ThumbsUp size={17}/>{(post.likes || []).length} Like</button>
+          <button type="button" className={(post.likes || []).includes(currentUser?.uid) ? 'interaction liked' : 'interaction'} onClick={() => toggleLike(post)}><ThumbsUp size={17}/>{(post.likes || []).length} Like</button>
           <span className="interaction-count"><MessageCircle size={17}/> Comments</span>
         </div>
         <CommentsSection postId={post.id}/>
@@ -164,6 +164,7 @@ export default function FeedPage() {
 
 function CommentsSection({ postId }) {
   const [comments, setComments] = useState([]);
+  const [currentUser, setCurrentUser] = useState(auth?.currentUser || null);
   const [comment, setComment] = useState('');
   const [error, setError] = useState('');
   useEffect(() => {
@@ -178,7 +179,7 @@ function CommentsSection({ postId }) {
     if (!currentUser) { setError('Please sign in to comment.'); return; }
     try {
       await addDoc(collection(db, 'communityPosts', postId, 'comments'), {
-        text: comment.trim(), authorId: auth.currentUser.uid,
+        text: comment.trim(), authorId: currentUser.uid,
         authorName: currentUser.displayName || currentUser.email || 'Driver',
         createdAt: serverTimestamp(),
       });
