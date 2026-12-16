@@ -7,3 +7,27 @@
 body { margin: 0; min-width: 320px; min-height: 100vh; }
 button, input, textarea, select { font: inherit; }
 a { color: inherit; text-decoration: none; }
+.shell { min-height: 100vh; display: flex; }
+.sidebar { width: 250px; padding: 28px 18px; background: #101a2c; border-right: 1px solid #243249; display: flex; flex-direction: column; flex-shrink: 0; }
+.brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 20px; letter-spacing: -.04em; margin: 0 0 42px 8px; }
+.brand small { display: block; font-size: 9px; letter-spacing: .18em; color: #8292aa; margin-top: 3px; }
+.brand-mark { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; color: #07111e; background: #62e6b4; }
+.sidebar nav { display: grid; gap: 7px; }
+.nav-link { display: flex; gap: 12px; align-items: center; padding: 12px; color: #9eabc0; border-radius: 10px; font-size: 14px; }
+.nav-link.active, .nav-link:hover { color: #eafff7; background: #1c3340; }
+.sidebar-foot { margin-top: auto; color: #728198; font-size: 11px; padding: 12px 8px; }
+.main { flex: 1; min-width: 0; padding: 0 42px 48px; }
+.topbar { height: 72px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #243249; color: #91a0b6; font-size: 13px; margin-bottom: 48px; }
+.status { border: 1px solid #31435b; padding: 7px 10px; border-radius: 99px; color: #b8c6d9; }
+section { max-width: 1000px; margin: 0 auto; }
+.eyebrow { color: #62e6b4; font-size: 11px; letter-spacing: .2em; font-weight: 800; }
+h1 { font-size: clamp(32px, 5vw, 48px); letter-spacing: -.05em; margin: 10px 0; color: #f4f7fb; }
+h2 { font-size: 18px; margin: 12px 0; }
+.muted { color: #9aa9bd; line-height: 1.7; }
+.tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 34px 0; }
+.tile, .panel { background: #121e31; border: 1px solid #273851; border-radius: 16px; padding: 22px; }
+.tile { display: block; transition: border-color .15s, transform .15s; }
+.tile:hover { border-color: #62e6b4; transform: translateY(-2px); }
+.tile svg { color: #62e6b4; }
+.tile span { color: #62e6b4; font-size: 13px; }
+@media (max-width: 760px) { .shell { display: block; } .sidebar { width: 100%; padding: 16px; } .brand { margin: 0 0 16px; } .sidebar nav { display: flex; overflow-x: auto; } .nav-link { white-space: nowrap; } .sidebar-foot { display: none; } .main { padding: 0 18px 36px; } .topbar { margin-bottom: 28px; } .tiles { grid-template-columns: 1fr; } }
