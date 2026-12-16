@@ -1,4 +1,5 @@
 import { NavLink, Route, Routes } from 'react-router-dom';
+
 import {
   Home,
   Users,
@@ -9,8 +10,10 @@ import {
 
 import FeedPage from './features/feed/FeedPage.jsx';
 import DiscussionsPage from './features/discussions/DiscussionsPage.jsx';
+
 import DriverNetwork from './pages/DriverNetwork';
 import DriverProfile from './pages/DriverProfile';
+
 
 const modules = [
   { to: '/', label: 'Dashboard', icon: Home },
@@ -56,9 +59,7 @@ function Placeholder({ title, description }) {
   return (
     <section>
       <p className="eyebrow">DRIVENUT COMMUNITY</p>
-
       <h1>{title}</h1>
-
       <p className="muted">{description}</p>
 
       <div className="panel">
@@ -74,7 +75,9 @@ export default function App() {
   return (
     <div className="shell">
 
+      {/* Sidebar */}
       <aside className="sidebar">
+
         <div className="brand">
           <span className="brand-mark">D</span>
 
@@ -103,8 +106,10 @@ export default function App() {
         <div className="sidebar-foot">
           CSE-2340 · Software Development 1
         </div>
+
       </aside>
 
+      {/* Main Content */}
       <main className="main">
 
         <header className="topbar">
@@ -114,13 +119,14 @@ export default function App() {
 
         <Routes>
 
+          {/* Dashboard */}
           <Route path="/" element={<Dashboard />} />
 
+          {/* Module 1: Driver Feed */}
           <Route
-          path="/community/feed"
-          element={<FeedPage />}
-         />
-          
+            path="/community/feed"
+            element={<FeedPage />}
+          />
 
           {/* Module 2: Driver Network */}
           <Route
@@ -134,12 +140,13 @@ export default function App() {
             element={<DriverProfile />}
           />
 
-          
+          {/* Module 3: Discussions */}
           <Route
-  path="/community/discussions/*"
-  element={<DiscussionsPage />}
-/>
+            path="/community/discussions/*"
+            element={<DiscussionsPage />}
+          />
 
+          {/* Profile */}
           <Route
             path="/profile"
             element={
@@ -150,6 +157,7 @@ export default function App() {
             }
           />
 
+          {/* Settings */}
           <Route
             path="/settings"
             element={
@@ -161,6 +169,7 @@ export default function App() {
           />
 
         </Routes>
+
       </main>
     </div>
   );
