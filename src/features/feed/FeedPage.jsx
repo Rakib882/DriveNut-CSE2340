@@ -40,6 +40,11 @@ export default function FeedPage() {
   const [notice, setNotice] = useState('');
 
   useEffect(() => {
+    if (!auth) return undefined;
+    return onAuthStateChanged(auth, setCurrentUser);
+  }, []);
+
+  useEffect(() => {
     if (!db) return undefined;
     const feedQuery = query(collection(db, 'communityPosts'), orderBy('createdAt', 'desc'));
     return onSnapshot(feedQuery, snapshot => {
@@ -167,6 +172,10 @@ function CommentsSection({ postId }) {
   const [currentUser, setCurrentUser] = useState(auth?.currentUser || null);
   const [comment, setComment] = useState('');
   const [error, setError] = useState('');
+  useEffect(() => {
+    if (!auth) return undefined;
+    return onAuthStateChanged(auth, setCurrentUser);
+  }, []);
   useEffect(() => {
     if (!db) return undefined;
     const commentsQuery = query(collection(db, 'communityPosts', postId, 'comments'), orderBy('createdAt', 'asc'));
