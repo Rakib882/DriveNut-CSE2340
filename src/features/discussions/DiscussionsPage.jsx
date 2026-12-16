@@ -89,9 +89,23 @@ export default function DiscussionsPage() {
 
 function ReplyBox({ discussionId }) {
   const [reply, setReply] = useState('');
+  const [replies, setReplies] = useState([]);
   const [message, setMessage] = useState('');
+
+  useEffect(() => {
+    if (!db) return undefined;
+    const repliesQuery = query(
+      collection(db, 'discussions', discussionId, 'replies'),
+      orderBy('createdAt', 'asc'),
+    );
+    return onSnapshot(repliesQuery, snapshot => {
+      setReplies(snapshot.docs.map(item => ({ id: item.id, ...item.data() })));
+    }, () => setMessage('Could not load answers. Check Firestore rules.'));
+  }, [discussionId]);
+
   async function submit(event) {
-    event.preventDefault(); setMessage('');
+    event.preventDefault();
+    setMessage('');
     if (!reply.trim()) return;
     if (!db || !auth?.currentUser) { setMessage('Sign in and connect Firebase to answer.'); return; }
     try {
@@ -100,8 +114,20 @@ function ReplyBox({ discussionId }) {
         authorName: auth.currentUser.displayName || auth.currentUser.email || 'Driver',
         createdAt: serverTimestamp(), updatedAt: serverTimestamp(),
       });
-      setReply(''); setMessage('Answer added.');
+      setReply('');
+      setMessage('Answer added.');
     } catch { setMessage('Could not add your answer. Check Firestore rules.'); }
   }
-  return <form className="reply-form" onSubmit={submit}><input aria-label="Your answer" value={reply} onChange={e => setReply(e.target.value)} placeholder="Write an answer..." /><button type="submit">Answer</button>{message && <small>{message}</small>}</form>;
+
+  return <div className="discussion-replies">
+    {replies.map(item => <div className="discussion-reply" key={item.id}>
+      <strong>{item.authorName || 'Driver'}</strong>
+      <p>{item.body}</p>
+    </div>)}
+    <form className="reply-form" onSubmit={submit}>
+      <input aria-label="Your answer" value={reply} onChange={e => setReply(e.target.value)} placeholder="Write an answer..." />
+      <button type="submit">Answer</button>
+      {message && <small role="status">{message}</small>}
+    </form>
+  </div>;
 }
