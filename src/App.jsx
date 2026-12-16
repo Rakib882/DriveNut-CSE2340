@@ -63,9 +63,7 @@ function Placeholder({ title, description }) {
       <p className="muted">{description}</p>
 
       <div className="panel">
-        <p>
-          This module is assigned to its team owner and will be integrated here.
-        </p>
+        <p>This module is assigned to its team owner and will be integrated here.</p>
       </div>
     </section>
   );
@@ -75,12 +73,9 @@ export default function App() {
   return (
     <div className="shell">
 
-      {/* Sidebar */}
       <aside className="sidebar">
-
         <div className="brand">
           <span className="brand-mark">D</span>
-
           <span>
             DriveNut
             <small>DRIVER COMMUNITY</small>
@@ -106,47 +101,37 @@ export default function App() {
         <div className="sidebar-foot">
           CSE-2340 · Software Development 1
         </div>
-
       </aside>
 
-      {/* Main Content */}
       <main className="main">
-
         <header className="topbar">
           <span>DriveNut / Community</span>
           <span className="status">Project workspace</span>
         </header>
 
         <Routes>
-
-          {/* Dashboard */}
           <Route path="/" element={<Dashboard />} />
 
-          {/* Module 1: Driver Feed */}
           <Route
             path="/community/feed"
             element={<FeedPage />}
           />
 
-          {/* Module 2: Driver Network */}
           <Route
             path="/community/network"
             element={<DriverNetwork />}
           />
 
-          {/* Module 2: Driver Profile */}
           <Route
             path="/community/network/:id"
             element={<DriverProfile />}
           />
 
-          {/* Module 3: Discussions */}
           <Route
             path="/community/discussions/*"
             element={<DiscussionsPage />}
           />
 
-          {/* Profile */}
           <Route
             path="/profile"
             element={
@@ -157,7 +142,6 @@ export default function App() {
             }
           />
 
-          {/* Settings */}
           <Route
             path="/settings"
             element={
@@ -167,9 +151,7 @@ export default function App() {
               />
             }
           />
-
         </Routes>
-
       </main>
     </div>
   );
