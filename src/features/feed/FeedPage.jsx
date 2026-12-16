@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { onAuthStateChanged } from 'firebase/auth';
 import {
   addDoc, arrayRemove, arrayUnion, collection, deleteDoc, doc,
   onSnapshot, orderBy, query, serverTimestamp, updateDoc,
@@ -27,6 +28,8 @@ async function uploadImage(file, userId) {
 
 export default function FeedPage() {
   const [posts, setPosts] = useState([]);
+  const [currentUser, setCurrentUser] = useState(auth?.currentUser || null);
+  const formRef = useRef(null);
   const [text, setText] = useState('');
   const [image, setImage] = useState(null);
   const [editingId, setEditingId] = useState(null);
@@ -49,22 +52,22 @@ export default function FeedPage() {
     event.preventDefault();
     setError(''); setNotice('');
     if (!text.trim() && !image) { setError('Write something or choose an image before posting.'); return; }
-    if (!auth?.currentUser || !db) { setError('Please sign in first. Sign-in is provided by the Driver Network module.'); return; }
+    if (!currentUser || !db) { setError('Please sign in first. Sign-in is provided by the Driver Network module.'); return; }
     setBusy(true);
     try {
-      const imageUrl = image ? await uploadImage(image, auth.currentUser.uid) : '';
+      const imageUrl = image ? await uploadImage(image, currentUser.uid) : '';
       await addDoc(collection(db, 'communityPosts'), {
         text: text.trim(),
         imageUrl,
-        authorId: auth.currentUser.uid,
-        authorName: auth.currentUser.displayName || auth.currentUser.email || 'Driver',
-        authorPhoto: auth.currentUser.photoURL || '',
+        authorId: currentUser.uid,
+        authorName: currentUser.displayName || currentUser.email || 'Driver',
+        authorPhoto: currentUser.photoURL || '',
         likes: [],
         createdAt: serverTimestamp(),
         updatedAt: serverTimestamp(),
       });
       setText(''); setImage(null);
-      event.currentTarget.reset();
+      formRef.current?.reset();
       setNotice('Your post has been shared with the community.');
     } catch (err) {
       setError(err.message || 'Could not publish your post. Please try again.');
@@ -99,7 +102,7 @@ export default function FeedPage() {
   }
 
   async function toggleLike(post) {
-    if (!auth?.currentUser) { setError('Please sign in to like a post.'); return; }
+    if (!currentUser) { setError('Please sign in to like a post.'); return; }
     const liked = (post.likes || []).includes(auth.currentUser.uid);
     try {
       await updateDoc(doc(db, 'communityPosts', post.id), {
@@ -113,8 +116,8 @@ export default function FeedPage() {
     <h1>Driver Community Feed</h1>
     <p className="muted">Share road experiences, helpful tips and moments from your driving journey.</p>
 
-    <form className="feed-composer panel" onSubmit={createPost}>
-      <div className="composer-heading"><span className="composer-avatar">{(auth?.currentUser?.displayName || 'D').slice(0, 1).toUpperCase()}</span><strong>Share with the community</strong></div>
+    <form ref={formRef} className="feed-composer panel" onSubmit={createPost}>
+      <div className="composer-heading"><span className="composer-avatar">{(currentUser?.displayName || 'D').slice(0, 1).toUpperCase()}</span><strong>Share with the community</strong></div>
       <textarea aria-label="Post text" value={text} onChange={e => setText(e.target.value)} maxLength={3000} rows={4} placeholder="What's happening on the road? Share an experience or useful driving tip..." />
       {image && <div className="selected-image"><span>{image.name}</span><button type="button" onClick={() => setImage(null)} aria-label="Remove selected image"><X size={16}/></button></div>}
       <div className="composer-actions">
@@ -135,7 +138,7 @@ export default function FeedPage() {
         <div className="feed-post-head">
           <span className="post-avatar">{(post.authorName || 'D').slice(0, 1).toUpperCase()}</span>
           <div className="post-author"><strong>{post.authorName || 'Driver'}</strong><small>{displayDate(post.createdAt)}{post.updatedAt && post.createdAt && post.updatedAt.seconds !== post.createdAt.seconds ? ' · edited' : ''}</small></div>
-          {auth?.currentUser?.uid === post.authorId && <div className="post-tools">
+          {currentUser?.uid === post.authorId && <div className="post-tools">
             <button type="button" title="Edit post" onClick={() => { setEditingId(post.id); setEditText(post.text || ''); setEditImage(null); }}><Pencil size={16}/></button>
             <button type="button" title="Delete post" onClick={() => removePost(post)}><Trash2 size={16}/></button>
           </div>}
@@ -172,11 +175,11 @@ function CommentsSection({ postId }) {
   async function submit(event) {
     event.preventDefault();
     if (!comment.trim()) return;
-    if (!auth?.currentUser) { setError('Please sign in to comment.'); return; }
+    if (!currentUser) { setError('Please sign in to comment.'); return; }
     try {
       await addDoc(collection(db, 'communityPosts', postId, 'comments'), {
         text: comment.trim(), authorId: auth.currentUser.uid,
-        authorName: auth.currentUser.displayName || auth.currentUser.email || 'Driver',
+        authorName: currentUser.displayName || currentUser.email || 'Driver',
         createdAt: serverTimestamp(),
       });
       setComment(''); setError('');
