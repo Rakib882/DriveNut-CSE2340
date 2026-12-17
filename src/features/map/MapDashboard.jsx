@@ -60,7 +60,7 @@ export default function MapDashboard() {
     <div className="map-heading"><div><p className="map-kicker">DRIVENUT COMMAND CENTER</p><h1>Live road monitor</h1><p>Community activity and road updates around Chattogram</p></div><div className="map-heading-actions"><span className="live-pill"><i/> Demo live view</span><button className="icon-button" aria-label="Settings"><Settings2 size={18}/></button><button className="profile-chip"><span>RM</span><b>Rakib M.</b><ChevronDown size={14}/></button></div></div>
     <div className="map-workspace">
       <div className="map-canvas">
-        <MapArtwork/>
+        <div className="map-art-wrap" style={{transform: `scale(${zoom})`}}><MapArtwork/></div>
         <div className="map-search"><Search size={17}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search road, driver or report..."/><kbd>⌘ K</kbd></div>
         <div className="map-filterbar">{[['all','All activity'],['driver','Drivers'],['alert','Road alerts'],['service','Services']].map(([value,label])=><button key={value} className={filter===value?'selected':''} onClick={()=>setFilter(value)}>{label}</button>)}</div>
         <div className="map-markers">{visible.map(item=><button key={item.id} title={item.title} onClick={()=>setSelected(item)} className={'map-marker '+item.type+' '+(selected?.id===item.id?'chosen':'')} style={{left:item.x+'%',top:item.y+'%'}}><MapPin size={17} fill="currentColor"/>{item.type==='driver'&&<span className="marker-pulse"/>}</button>)}</div>
