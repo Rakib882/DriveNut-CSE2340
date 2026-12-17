@@ -76,7 +76,7 @@ function DriverNetwork() {
         placeholder="Search drivers by name..."
         value={search}
         onChange={(e) => setSearch(e.target.value)}
-        className="border p-3 rounded-lg w-full mb-4"
+        className="border border-gray-300 bg-white text-gray-900 placeholder-gray-400 p-3 rounded-lg w-full mb-4"
       />
 
       {/* Filters */}
