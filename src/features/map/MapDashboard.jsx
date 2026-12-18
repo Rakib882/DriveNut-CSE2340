@@ -63,6 +63,11 @@ export default function MapDashboard() {
         <div className="map-art-wrap" style={{transform: `scale(${zoom})`}}><MapArtwork/></div>
         <div className="map-search"><Search size={17}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search road, driver or report..."/><kbd>⌘ K</kbd></div>
         <div className="map-filterbar">{[['all','All activity'],['driver','Drivers'],['alert','Road alerts'],['service','Services']].map(([value,label])=><button key={value} className={filter===value?'selected':''} onClick={()=>setFilter(value)}>{label}</button>)}</div>
+        <div className="map-legend" aria-label="Map marker legend">
+          <span><i className="legend-dot driver-dot"/> Drivers</span>
+          <span><i className="legend-dot alert-dot"/> Road alerts</span>
+          <span><i className="legend-dot service-dot"/> Services</span>
+        </div>
         <div className="map-markers">{visible.map(item=><button key={item.id} title={item.title} onClick={()=>setSelected(item)} className={'map-marker '+item.type+' '+(selected?.id===item.id?'chosen':'')} style={{left:item.x+'%',top:item.y+'%'}}><MapPin size={17} fill="currentColor"/>{item.type==='driver'&&<span className="marker-pulse"/>}</button>)}</div>
         <div className="map-zoom"><button onClick={()=>setZoom(z=>Math.min(1.5,z+.1))} aria-label="Zoom in"><Plus size={18}/></button><span>{Math.round(zoom*100)}%</span><button onClick={()=>setZoom(z=>Math.max(.8,z-.1))} aria-label="Zoom out"><Minus size={18}/></button><button aria-label="Map layers"><Layers size={18}/></button></div>
         <div className="map-attribution">MAP PREVIEW · SAMPLE ROAD NETWORK · NOT LIVE GPS DATA</div>
